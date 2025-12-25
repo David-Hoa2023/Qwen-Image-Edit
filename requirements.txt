@@ -1,0 +1,6 @@
+# Qwen-Image-Edit-2511 dependencies
+# Install diffusers from the latest git version
+git+https://github.com/huggingface/diffusers
+torch
+Pillow
+gradio>=4.0.0

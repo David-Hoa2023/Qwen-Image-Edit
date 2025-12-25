@@ -1,0 +1,237 @@
+# Qwen-Image-Edit-2511 Project Backlog
+# Last updated: 2025-12-25 (T-001 completed)
+
+project:
+  name: Qwen-Image-Edit-2511
+  description: AI-powered image editing using Alibaba's Qwen model
+  repository: local
+
+epics:
+  - id: EP-001
+    name: User Interface
+    description: Build user-friendly interfaces for image editing
+    priority: high
+    status: completed
+    tasks:
+      - id: T-001
+        name: Gradio Web UI
+        description: Create a Gradio-based web interface with image upload, prompt input, and result display
+        priority: high
+        status: completed
+        completed_date: 2025-12-25
+        acceptance_criteria:
+          - Upload multiple input images
+          - Text input for editing prompt
+          - Adjustable generation parameters (steps, cfg_scale, seed)
+          - Display output image with download option
+          - Show generation progress
+
+      - id: T-002
+        name: CLI Tool
+        description: Build command-line interface with argparse for batch processing
+        priority: medium
+        status: completed
+        completed_date: 2025-12-25
+        acceptance_criteria:
+          - Accept input images via arguments
+          - Configurable prompt and parameters
+          - Output path specification
+          - Verbose/quiet modes
+
+  - id: EP-002
+    name: API & Server
+    description: Enable remote access and integration capabilities
+    priority: medium
+    status: not_started
+    tasks:
+      - id: T-003
+        name: FastAPI Server
+        description: Create REST API for image editing requests
+        priority: medium
+        status: not_started
+        acceptance_criteria:
+          - POST endpoint for image editing
+          - Image upload via multipart/form-data
+          - Async processing with job status
+          - Health check endpoint
+          - OpenAPI documentation
+
+      - id: T-004
+        name: WebSocket Support
+        description: Add real-time progress updates via WebSocket
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - Progress percentage updates
+          - Step-by-step status messages
+          - Connection management
+
+  - id: EP-003
+    name: Processing Features
+    description: Enhanced image processing capabilities
+    priority: high
+    status: in_progress
+    tasks:
+      - id: T-005
+        name: Batch Processing
+        description: Process multiple image pairs in sequence or parallel
+        priority: high
+        status: completed
+        completed_date: 2025-12-25
+        acceptance_criteria:
+          - Queue multiple editing jobs
+          - Progress tracking per job
+          - Error handling and retry logic
+          - Summary report on completion
+
+      - id: T-006
+        name: Output Options
+        description: Support various output formats and resolutions
+        priority: medium
+        status: not_started
+        acceptance_criteria:
+          - Multiple output formats (PNG, JPEG, WebP)
+          - Configurable output resolution
+          - Quality settings for lossy formats
+          - Metadata preservation options
+
+      - id: T-007
+        name: Prompt Templates
+        description: Pre-defined prompts for common editing tasks
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - Template library (lighting, style, fusion, etc.)
+          - Variable substitution in templates
+          - User-defined custom templates
+          - Template categories
+
+  - id: EP-004
+    name: Model Enhancements
+    description: Advanced model configuration and optimization
+    priority: medium
+    status: not_started
+    tasks:
+      - id: T-008
+        name: LoRA Integration
+        description: Explicit LoRA loading for specialized effects
+        priority: medium
+        status: not_started
+        acceptance_criteria:
+          - Load custom LoRA weights
+          - LoRA strength configuration
+          - Multiple LoRA stacking
+          - LoRA presets for common effects
+
+      - id: T-009
+        name: Quantization Options
+        description: Support different precision levels for memory/quality tradeoffs
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - 8-bit quantization option
+          - 4-bit quantization option
+          - Benchmark comparison documentation
+          - Auto-selection based on VRAM
+
+      - id: T-010
+        name: Multi-GPU Support
+        description: Distribute model across multiple GPUs
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - Device map configuration
+          - Memory balancing across GPUs
+          - Performance benchmarks
+
+  - id: EP-005
+    name: Developer Experience
+    description: Improve development and deployment workflow
+    priority: medium
+    status: not_started
+    tasks:
+      - id: T-011
+        name: Docker Container
+        description: Containerize the application for easy deployment
+        priority: medium
+        status: not_started
+        acceptance_criteria:
+          - Dockerfile with CUDA support
+          - docker-compose for full stack
+          - Volume mounts for models and outputs
+          - Environment variable configuration
+
+      - id: T-012
+        name: Configuration System
+        description: Centralized configuration management
+        priority: medium
+        status: not_started
+        acceptance_criteria:
+          - YAML/JSON config file support
+          - Environment variable overrides
+          - Default configuration template
+          - Validation and error messages
+
+      - id: T-013
+        name: Logging & Monitoring
+        description: Comprehensive logging and metrics
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - Structured logging (JSON format)
+          - Log levels configuration
+          - Generation metrics (time, memory usage)
+          - Optional metrics export
+
+  - id: EP-006
+    name: Documentation
+    description: Comprehensive project documentation
+    priority: low
+    status: not_started
+    tasks:
+      - id: T-014
+        name: User Guide
+        description: End-user documentation for all features
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - Installation instructions
+          - Usage examples with images
+          - Troubleshooting guide
+          - FAQ section
+
+      - id: T-015
+        name: API Documentation
+        description: Developer documentation for API integration
+        priority: low
+        status: not_started
+        acceptance_criteria:
+          - Endpoint reference
+          - Code examples in multiple languages
+          - Authentication guide (if applicable)
+          - Rate limiting information
+
+completed:
+  - id: T-005
+    name: Batch Processing
+    description: Process multiple image pairs via JSON job file
+    completed_date: 2025-12-25
+    notes: batch.py with job queue, error handling, summary report, example_jobs.json template
+
+  - id: T-002
+    name: CLI Tool
+    description: Command-line interface with argparse
+    completed_date: 2025-12-25
+    notes: cli.py with all parameters, verbose/quiet modes, input validation
+
+  - id: T-001
+    name: Gradio Web UI
+    description: Gradio-based web interface with image upload, prompt input, and result display
+    completed_date: 2025-12-25
+    notes: app.py with full UI, adjustable parameters, progress display, example prompts
+
+  - id: T-000
+    name: Initial Setup
+    description: Basic project structure with working pipeline
+    completed_date: 2025-12-25
+    notes: main.py with QwenImageEditPlusPipeline, CPU offloading, multi-image support

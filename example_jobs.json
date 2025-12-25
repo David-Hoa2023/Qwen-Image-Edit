@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "steps": 40,
+    "cfg": 4.0,
+    "guidance": 1.0
+  },
+  "jobs": [
+    {
+      "name": "bear_fusion",
+      "images": ["input1.png", "input2.png"],
+      "prompt": "The magician bear is on the left, the alchemist bear is on the right, facing each other in the central park square.",
+      "seed": 0
+    },
+    {
+      "name": "dramatic_lighting",
+      "images": ["input1.png"],
+      "prompt": "Add dramatic lighting from the left side",
+      "steps": 50
+    },
+    {
+      "name": "oil_painting",
+      "images": ["input1.png"],
+      "prompt": "Transform into an oil painting style",
+      "cfg": 5.0
+    }
+  ]
+}
