@@ -42,6 +42,15 @@ Qwen-Image-Edit-2511 - AI-powered image editing using Alibaba's Qwen model via H
 ## Epics Completed
 - **EP-001: User Interface** - Gradio Web UI + CLI Tool
 
+## Session Log
+
+### 2025-12-25
+- Initialized git repository and pushed project to GitHub (https://github.com/David-Hoa2023/Qwen-Image-Edit)
+- Created `.gitignore` to exclude output images and cache files
+- **Performance Analysis**: CPU offload is extremely slow (10+ min for inference)
+- **Key Finding**: RTX 4090 (24GB) cannot fit full bf16 model without offloading; BitsAndBytesConfig not supported by QwenImageEditPlusPipeline
+- Created `main_fast.py` with optimizations (20 steps vs 40, attention slicing) - inference still slow due to mandatory CPU offload
+
 ## Next Priority Tasks
 1. Output Options (T-006) - Multiple formats, resolutions
 2. FastAPI Server (T-003) - REST API
